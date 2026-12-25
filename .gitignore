@@ -1,0 +1,12 @@
+node_modules/
+dist/
+
+# Your own tasks
+data/
+
+# Built by npm run native
+native/desk.exe
+
+# Settings and shortcuts of one PC
+local.json
+*.lnk

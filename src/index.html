@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:">
+  <title>Taper</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="titlebar">
+      <nav class="views" aria-label="Views">
+        <button type="button" id="view-todo" aria-pressed="true">To do</button>
+        <button type="button" id="view-history" aria-pressed="false">History</button>
+        <button type="button" id="view-controls" aria-pressed="false">Controls</button>
+      </nav>
+      <div class="looks" id="looks" role="group" aria-label="How the candles are shown" hidden>
+        <button type="button" data-look="flat">Flat</button>
+        <button type="button" data-look="3d">3D</button>
+        <button type="button" data-look="all">All candles</button>
+        <button type="button" data-look="room">Room</button>
+      </div>
+      <div class="tools">
+        <button type="button" class="icon-btn" id="tool-sound"></button>
+        <button type="button" class="icon-btn" id="tool-dim"></button>
+        <button type="button" class="icon-btn" id="tool-mini"></button>
+      </div>
+    </header>
+
+    <section class="panel" aria-label="Tasks">
+      <div class="todo" id="todo">
+        <h1 id="date"></h1>
+        <p class="summary" id="summary"></p>
+
+        <form class="add" id="add" autocomplete="off">
+          <div class="add-line">
+            <input id="add-title" type="text" maxlength="200" aria-label="New task" placeholder="Read chapter 4, 40 min">
+            <button type="submit">Add</button>
+          </div>
+          <fieldset class="chips" id="add-chips">
+            <legend class="sr">Time for this task</legend>
+          </fieldset>
+        </form>
+
+        <p class="examples" id="examples" hidden>These are example tasks. <button type="button" id="clear-examples">Clear them</button></p>
+
+        <div class="scroll">
+          <ul class="tasks" id="tasks"></ul>
+          <div id="done-block" hidden>
+            <h2>Done today</h2>
+            <ul class="done" id="done"></ul>
+          </div>
+          <p class="kept" id="kept" hidden>Your tasks are kept in this browser. Nobody else can see them.</p>
+        </div>
+      </div>
+
+      <div class="history" id="history" hidden>
+        <h1>History</h1>
+        <div class="scroll" id="history-days"></div>
+      </div>
+
+      <div class="history" id="controls" hidden>
+        <h1>Control panel</h1>
+        <div class="scroll" id="controls-list"></div>
+      </div>
+
+      <div class="toast" id="toast" role="status" hidden>
+        <span id="toast-text"></span>
+        <button type="button" id="toast-action" hidden></button>
+      </div>
+    </section>
+
+    <main class="stage">
+      <div class="wall" id="wall">
+        <div class="halo" id="halo"></div>
+        <div class="scale" id="scale" aria-hidden="true"></div>
+        <div class="table-top"></div>
+        <div class="pool" id="pool"></div>
+        <div class="candles" id="candles"></div>
+        <div class="bare" id="bare" hidden></div>
+        <button type="button" class="more" id="more" title="Show all candles" hidden></button>
+      </div>
+      <div class="table">
+        <div class="focus" id="focus" hidden>
+          <h2 id="focus-title"></h2>
+          <div class="focus-main">
+            <div class="clock" id="focus-clock" role="timer"></div>
+            <p id="focus-note"></p>
+          </div>
+          <div class="focus-actions">
+            <button type="button" class="primary" id="act-toggle"></button>
+            <button type="button" class="quiet" id="act-done">Mark done</button>
+            <button type="button" class="quiet" id="act-more">Add 5 min</button>
+          </div>
+        </div>
+        <div class="empty" id="empty" hidden>
+          <h2 id="empty-title"></h2>
+          <p id="empty-text"></p>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

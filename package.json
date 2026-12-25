@@ -1,0 +1,28 @@
+{
+  "name": "taper",
+  "version": "1.0.0",
+  "description": "A todo list where every task is a candle that burns down as you work.",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mohith7655/taper.git"
+  },
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "prestart": "node scripts/native.js",
+    "start": "electron .",
+    "test": "node --test",
+    "icon": "electron scripts/make-icon.js",
+    "web": "node scripts/web.js",
+    "native": "node scripts/native.js",
+    "package": "node scripts/package.js"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "@fontsource-variable/familjen-grotesk": "^5.3.1",
+    "@fontsource/hedvig-letters-serif": "^5.3.2",
+    "electron": "^45.8.2"
+  }
+}

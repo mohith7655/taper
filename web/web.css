@@ -1,0 +1,36 @@
+/* Differences from the desktop window: no window buttons, small screens, fingers */
+.titlebar { padding: 0 10px 0 20px; }
+#tool-mini { display: none; }
+.examples, .kept { display: block; color: var(--soft); font-size: 15px; }
+.examples { padding: 0 30px 6px; }
+.examples button { font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; padding: 4px; margin: -4px 0; }
+.kept { padding: 22px 12px 0; max-width: 44ch; }
+
+@media (max-width: 860px) {
+  .add { padding-left: 16px; padding-right: 16px; }
+  .examples, .summary { padding-left: 20px; padding-right: 20px; }
+  .scroll { padding-left: 8px; }
+}
+@media (min-width: 600px) and (max-width: 860px) {
+  .looks { top: 7px; left: 268px; }
+}
+/* Phones: one page that scrolls, with the candles on top */
+@media (max-width: 540px) {
+  .app { display: flex; flex-direction: column; position: relative; overflow-y: auto; }
+  .titlebar { position: absolute; padding-left: 8px; }
+  .stage { flex: none; grid-template-rows: max(250px, 46vh) auto; }
+  .scene { touch-action: pan-y; }
+  .todo, .history { height: auto; }
+  .panel { flex: none; order: 1; min-height: 40vh; }
+  .scroll { overflow: visible; padding-bottom: 90px; }
+  .toast { position: fixed; left: 12px; right: 12px; bottom: 12px; }
+  .add-line input { font-size: 16px; }
+  .table { padding: 10px 16px 14px; }
+  .focus-actions { flex-wrap: nowrap; }
+}
+@media (pointer: coarse) {
+  .icon-btn, .tick { width: 44px; height: 44px; }
+  .task .edit { width: 40px; opacity: 1; }
+  .views button, .looks button { padding: 9px 12px; }
+  .chips span { padding: 8px 13px; }
+}

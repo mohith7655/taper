@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:">
+  <title>Taper</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="mini">
+    <button type="button" class="icon-btn expand" id="expand" title="Back to the full window" aria-label="Back to the full window"></button>
+    <div class="mini-stage wall" id="wall">
+      <div class="halo" id="halo"></div>
+      <div class="candle" id="candle"></div>
+    </div>
+    <div class="mini-foot">
+      <h1 id="title"></h1>
+      <div class="clock" id="clock" role="timer"></div>
+      <div class="mini-actions">
+        <button type="button" class="primary" id="toggle"></button>
+        <button type="button" class="quiet" id="done">Mark done</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="mini.js"></script>
+</body>
+</html>
